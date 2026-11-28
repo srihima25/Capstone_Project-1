@@ -1,0 +1,9 @@
+import { Check, Info, ArrowUpRight, AlertTriangle, Moon, Sun } from 'lucide-react';
+export function Card({ children, className = '' }) { return <div className={`card ${className}`}>{children}</div>; }
+export function Badge({ children, tone = 'neutral' }) { return <span className={`badge badge-${tone}`}>{children}</span>; }
+export function SectionTitle({ eyebrow, title, subtitle }) { return <div className="section-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>; }
+export function StatCard({ label, value, change, icon: Icon }) { return <Card className="stat-card"><div className="stat-icon">{Icon && <Icon size={18}/>}</div><div><span className="muted">{label}</span><strong>{value}</strong><small className={change?.startsWith('-') ? 'negative' : ''}><ArrowUpRight size={13}/>{change} <em>vs last month</em></small></div></Card>; }
+export function RiskGauge({ score = 72 }) { return <div className="gauge-wrap"><div className="gauge" style={{'--score': `${score * 3.6}deg`}}><div className="gauge-inner"><strong>{score}</strong><span>/ 100</span><small>Risk score</small></div></div></div>; }
+export function Notice({ children, tone = 'success' }) { return <div className={`notice ${tone}`}>{tone === 'success' ? <Check size={18}/> : <AlertTriangle size={18}/>}<span>{children}</span></div>; }
+export function Tip({ children }) { return <span className="tip" title={children}><Info size={14}/></span>; }
+export function ThemeToggle({ theme, setTheme }) { const dark = theme === 'dark'; return <button className="theme-toggle" onClick={() => setTheme(dark ? 'light' : 'dark')} aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`} title={`Switch to ${dark ? 'light' : 'dark'} theme`}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>; }
